@@ -1,0 +1,57 @@
+-- VISUAL ROBUX GIFT EFFECT (LOCAL ONLY)
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "VisualRobuxGift"
+gui.Parent = playerGui
+
+-- Fake Robux Amount
+local fakeRobux = 1000000
+
+-- Display Counter
+local counter = Instance.new("TextLabel")
+counter.Size = UDim2.new(0, 300, 0, 60)
+counter.Position = UDim2.new(0.5, -150, 0, 20)
+counter.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+counter.TextColor3 = Color3.fromRGB(0, 255, 0)
+counter.TextScaled = true
+counter.Font = Enum.Font.GothamBold
+counter.Parent = gui
+
+counter.Text = "💰 Robux: " .. fakeRobux
+
+-- Gift Animation Function
+local function playGiftEffect(amount)
+    fakeRobux = fakeRobux - amount
+    counter.Text = "💰 Robux: " .. fakeRobux
+    
+    local giftText = Instance.new("TextLabel")
+    giftText.Size = UDim2.new(0, 400, 0, 80)
+    giftText.Position = UDim2.new(0.5, -200, 0.5, -40)
+    giftText.BackgroundTransparency = 1
+    giftText.TextColor3 = Color3.fromRGB(0, 255, 0)
+    giftText.TextScaled = true
+    giftText.Font = Enum.Font.GothamBlack
+    giftText.Text = "🎁 Gifted " .. amount .. " Robux!"
+    giftText.Parent = gui
+    
+    -- Fade out effect
+    for i = 1, 50 do
+        giftText.TextTransparency = i/50
+        wait(0.02)
+    end
+    
+    giftText:Destroy()
+end
+
+-- Example: Press G to trigger fake gift
+local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if input.KeyCode == Enum.KeyCode.G and not gameProcessed then
+        playGiftEffect(10000)
+    end
+end)
